@@ -1,62 +1,40 @@
+**Autores:**
+* Pablo Rubens de Moura — Matrícula: 2025022561
+* Caio Barreto Meyer — Matrícula: 2023011893
+* Carlos Henrique de Queiroz — Matrícula: 2025022528
 
----
-author:
-- |
-  Pablo Rubens de Moura — Matrícula: 2025022561
-  Caio Barreto Meyer — Matrícula: 2023011893
-  Carlos Henrique de Queiroz — Matrícula: 2025022528
 ---
 
 # Introdução e Metodologia
 
-Os exercícios foram implementados em linguagem C (padrão C11) utilizando
-a biblioteca fornecida (`ibge_api.h` e `libibge.so`) para obtenção dos
-códigos, nomes, unidades federativas e coordenadas geográficas
-aproximadas (centro da caixa envolvente da malha municipal do IBGE).
+Os exercícios foram implementados em linguagem C (padrão C11) utilizando a biblioteca fornecida (`ibge_api.h` e `libibge.so`) para obtenção dos códigos, nomes, unidades federativas e coordenadas geográficas aproximadas (centro da caixa envolvente da malha municipal do IBGE).
 
-Em todas as questões, cada município representa um vértice e as
-distâncias entre municípios são calculadas pela fórmula de Haversine,
-adotando o raio médio da Terra $R = 6371\text{ km}$:
-$$a = \sin^2\!\left(\frac{\Delta\varphi}{2}\right) + \cos(\varphi_1)\cos(\varphi_2)\sin^2\!\left(\frac{\Delta\lambda}{2}\right),
-\qquad
-c = 2\operatorname{atan2}\!\left(\sqrt{a},\,\sqrt{1-a}\right),
-\qquad
-d = R \cdot c.$$
+Em todas as questões, cada município representa um vértice e as distâncias entre municípios são calculadas pela fórmula de Haversine, adotando o raio médio da Terra $R = 6371\text{ km}$:
+
+$$
+\begin{aligned}
+a &= \sin^2\!\left(\frac{\Delta\varphi}{2}\right) + \cos(\varphi_1)\cos(\varphi_2)\sin^2\!\left(\frac{\Delta\lambda}{2}\right) \\
+c &= 2\,\mathrm{atan2}\!\left(\sqrt{a},\,\sqrt{1-a}\right) \\
+d &= R \cdot c
+\end{aligned}
+$$
 
 # Questão 1 — Distância entre duas cidades
 
-A consulta aos municípios Pau dos Ferros (`2409407`) e Mossoró
-(`2408003`) foi feita diretamente por `ibgeBuscarMunicipio`
-(`src/q1_distancia.c`), retornando os dados da
-Tabela <a href="#tab:q1" data-reference-type="ref"
-data-reference="tab:q1">1</a>.
-
-<div id="tab:q1">
+A consulta aos municípios Pau dos Ferros (`2409407`) e Mossoró (`2408003`) foi feita diretamente por `ibgeBuscarMunicipio` (`src/q1_distancia.c`), retornando os dados da **Tabela 1**.
 
 | Município      | Código IBGE |      Latitude |      Longitude |
 |:---------------|------------:|--------------:|---------------:|
 | Pau dos Ferros |     2409407 | $-6{,}102950$ | $-38{,}158300$ |
 | Mossoró        |     2408003 | $-5{,}185750$ | $-37{,}347100$ |
 
-Dados obtidos pela biblioteca IBGE para Pau dos Ferros e Mossoró.
+*Tabela 1 — Dados obtidos pela biblioteca IBGE para Pau dos Ferros e Mossoró.*
 
-</div>
-
-Aplicando a fórmula de Haversine às coordenadas obtidas, a distância
-resultante é de **135,86 km**.
+Aplicando a fórmula de Haversine às coordenadas obtidas, a distância resultante é de **135,86 km**.
 
 # Questão 2 — Dez cidades mais próximas de Pau dos Ferros
 
-Foram carregados todos os 574 municípios do Rio Grande do Norte (167),
-Paraíba (223) e Ceará (184). As distâncias em relação a Pau dos Ferros
-(`2409407`) foram armazenadas em um vetor de estruturas
-`CidadeDistancia` (excluindo Pau dos Ferros) e ordenadas em ordem
-crescente via `qsort` (`src/q2_proximas.c`). Os 10 municípios mais
-próximos estão listados na
-Tabela <a href="#tab:q2" data-reference-type="ref"
-data-reference="tab:q2">2</a>.
-
-<div id="tab:q2">
+Foram carregados todos os 574 municípios do Rio Grande do Norte (167), Paraíba (223) e Ceará (184). As distâncias em relação a Pau dos Ferros (`2409407`) foram armazenadas em um vetor de estruturas `CidadeDistancia` (excluindo Pau dos Ferros) e ordenadas em ordem crescente via `qsort` (`src/q2_proximas.c`). Os 10 municípios mais próximos estão listados na **Tabela 2**.
 
 | Posição | Município              | UF  | Código IBGE | Distância (km) |
 |--------:|:-----------------------|:---:|:-----------:|---------------:|
@@ -71,7 +49,4 @@ data-reference="tab:q2">2</a>.
 |       9 | Água Nova              | RN  |   2400406   |          20,94 |
 |      10 | Taboleiro Grande       | RN  |   2413805   |          22,96 |
 
-Dez municípios mais próximos de Pau dos Ferros considerando RN, PB e CE.
-
-</div>
-
+*Tabela 2 — Dez municípios mais próximos de Pau dos Ferros considerando RN, PB e CE.*
