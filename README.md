@@ -68,3 +68,9 @@ Para os 167 municípios do Rio Grande do Norte, calcularam-se simultaneamente as
 
 Municípios do RN situados simultaneamente a até 100 km de Mossoró e Pau
 dos Ferros.
+
+# Questão 5 — Existe rota entre duas cidades?
+
+Construiu-se um grafo não direcionado com os 167 municípios do Rio Grande do Norte, criando arestas ponderadas pela distância de Haversine sempre que a distância entre dois municípios fosse menor ou igual a 20 km. Em seguida, executou-se uma busca em largura (BFS) a partir de Pau dos Ferros (2409407), com destino a Natal (2408102).
+
+**Resultado:** Não existe rota entre Pau dos Ferros e Natal sob essa restrição. As conexões de até 20 km não são suficientes para ligar as duas cidades, pois o grafo formado fica particionado em componentes desconexas, e Pau dos Ferros e Natal pertencem a componentes distintas.
