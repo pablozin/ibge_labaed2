@@ -100,6 +100,7 @@ Construiu-se um grafo não direcionado com os 574 municípios do RN, CE e PB, ad
 | 18 | Cruz do Espírito Santo | PB | 20,12 |
 | 19 | João Pessoa | PB | 25,69 |
 | | **Distância total** | | **391,06** |
+
 *Tabela 4 — Menor rota entre Pau dos Ferros e João Pessoa via Dijkstra (limite de 30 km por trecho).*
 
 Observa-se que a permissão de arestas interestaduais foi decisiva para o trajeto, que cruza a divisa entre RN e PB em diferentes trechos até alcançar o litoral paraibano.
