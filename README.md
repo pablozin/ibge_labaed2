@@ -50,3 +50,21 @@ Foram carregados todos os 574 municípios do Rio Grande do Norte (167), Paraíba
 |      10 | Taboleiro Grande       | RN  |   2413805   |          22,96 |
 
 *Tabela 2 — Dez municípios mais próximos de Pau dos Ferros considerando RN, PB e CE.*
+
+# Questão 3 — Cidades em um raio geográfico
+
+Para os 167 municípios do Rio Grande do Norte, calcularam-se simultaneamente as distâncias até Mossoró (`2408003`) e até Pau dos Ferros (`2409407`), selecionando apenas os municípios com ambas as distâncias menores ou iguais a $100\text{ km}$ (`src/q3_raio.c`). Foram encontrados **8 municípios**, apresentados na Tabela 3.
+
+| Município             | Distância até Mossoró (km) | Distância até Pau dos Ferros (km) |
+|:----------------------|---------------------------:|----------------------------------:|
+| Apodi                 |                      75,67 |                             61,85 |
+| Campo Grande          |                      79,22 |                             96,03 |
+| Caraúbas              |                      70,67 |                             72,90 |
+| Felipe Guerra         |                      52,18 |                             83,70 |
+| Itaú                  |                      94,38 |                             41,73 |
+| Janduís               |                      91,14 |                             76,38 |
+| Olho d’Água do Borges |                      97,06 |                             51,31 |
+| Severiano Melo        |                      95,15 |                             41,94 |
+
+Municípios do RN situados simultaneamente a até 100 km de Mossoró e Pau
+dos Ferros.
